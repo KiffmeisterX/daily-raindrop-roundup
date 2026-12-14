@@ -11,10 +11,10 @@ jobs:
     
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       
     - name: Cache timestamp
-      uses: actions/cache@v3
+      uses: actions/cache@v6
       with:
         path: last_roundup_timestamp.txt
         key: timestamp-${{ github.run_number }}
@@ -36,7 +36,7 @@ jobs:
       run: echo "TODAY=$(TZ=America/New_York date +'%B %d, %Y')" >> $GITHUB_ENV
         
     - name: Email HTML file
-      uses: dawidd6/action-send-mail@v3
+      uses: dawidd6/action-send-mail@v24
       with:
         server_address: smtp.gmail.com
         server_port: 587
@@ -49,7 +49,7 @@ jobs:
         attachments: daily_roundup_*.html
         
     - name: Upload HTML file
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: daily-roundup-html
         path: daily_roundup_*.html
